@@ -4,8 +4,8 @@
   "private": true,
   "description": "Learn cursive handwriting with friendly pals.",
   "scripts": {
-    "build": "cd src && bash build.sh",
-    "build:www": "npm run build && node scripts/copy-www.js",
+    "build:game": "cd src && bash build.sh",
+    "build:www": "npm run build:game && node scripts/copy-www.js",
     "ios": "npm run build:www && npx cap sync ios && npx cap open ios",
     "android": "npm run build:www && npx cap sync android && npx cap open android"
   },
