@@ -1,13 +1,20 @@
 # Loopaloo
 
-A cursive handwriting game for kids. Loopy the snail teaches every lowercase and capital letter stroke by stroke, then joined words, names, and silly stories to read in cursive.
+A cursive handwriting game for kids. Friendly pals teach every lowercase and capital letter stroke by stroke, then joined words, names, and silly stories to read in cursive.
 
-- **Lowercase Lagoon**: all 26 lowercase letters (watch, trace, write on your own, read)
-- **Link-Up Lane**: joined words
-- **Capital Castle**: all 26 capitals, names, and capitalization rules
-- **Story Swamp**: funny stories written in cursive, with reading questions
-- **My Words**: type or say your name and any word, and Loopy teaches it
-- **Mini-games** per world, where every skin (shell, hat, pen, paper) gives a silly power
+**Lesson paths**
+- **Little Letters**: all 26 lowercase letters (watch, trace, write on your own, read)
+- **Joined Words**: linking letters into words
+- **Big Capitals**: all 26 capitals, names, and capitalization rules
+- **Story Time**: funny stories written in cursive, with reading questions
+- **Print to Cursive**: see a word in print and write it in cursive (Easy with a dotted guide, Hard with none)
+
+**Extras**
+- **My Words**: type or say any word, or a name to practice, and your pal teaches it (names are never saved)
+- **Challenges**: 3 stars on a lesson unlocks a write-from-memory (or no-peeking story) challenge with a trophy
+- **Pals and worlds**: Flower Garden, Mermaid Cove, Truck Town and Dragon Peaks, 12 pals each, unlocked as you play; unlock all 12 to design your own in the Pal Maker
+- **Skins**: hats, accessories (necklaces, bow ties, shades and more), pens and paper, each with a mini-game power
+- **Mini-games** with seasonal looks, streak dance parties, stickers and coins
 
 It's a single static page (`index.html`) with no build step needed to host it. Fonts and icons are bundled, so it doesn't depend on any outside service.
 

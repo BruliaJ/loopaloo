@@ -83,8 +83,21 @@ function flowerSVG(p){const k=p.kind,pc=p.pet,pd=shadeC(pc,-.22),cx=60,cy=42;let
    <path d="M40 94 H80 L76 112 H44Z" fill="${p.pot}" ${SKW}/><rect x="36" y="88" width="48" height="9" rx="4" fill="${shadeC(p.pot,.25)}" ${SKW}/>
    ${p.gold?`<path d="M46 98 l28 0" stroke="#fff" stroke-width="3" opacity=".7"/>`:""}`}
 const HATPOS={flower:[60,6,.55],mermaid:[60,18,.62],dragon:[60,19,.6],truck:[60,40,.62]};
-function palCore(p,hat){const draw={mermaid:mermaidSVG,dragon:dragonSVG,truck:truckSVG,flower:flowerSVG}[p.sp](p);let hp=HATPOS[p.sp];if(p.sp==='flower'&&p.kind==='tulip')hp=[60,10,.55];if(p.sp==="truck"&&p.kind==="monster")hp=[60,28,.62];
+/* accessories: neck items sit under the head, shades sit on the eyes. Drawn around (0,0), about 40 wide. */
+function accSVG(a){const O=`stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"`;switch(a){
+  case "pearls":return Array.from({length:9},(_,i)=>{const k=i-4;return `<circle cx="${k*4.4}" cy="${2+(16-k*k)*.42}" r="2.7" fill="#FFFDF5" ${O}/>`}).join("")+`<circle cx="0" cy="12" r="3.6" fill="#FFE3EF" ${O}/>`;
+  case "bowtie":return `<path d="M0 4 L-14 -4 Q-17 4 -14 12 Z M0 4 L14 -4 Q17 4 14 12 Z" fill="#E8352E" ${O}/><rect x="-3.5" y="0" width="7" height="8" rx="2.5" fill="#B8241C" ${O}/><circle cx="-9" cy="2" r="1.4" fill="#fff"/><circle cx="9" cy="6" r="1.4" fill="#fff"/>`;
+  case "scarf":return `<path d="M-19 -2 Q0 8 19 -2 L19 6 Q0 16 -19 6 Z" fill="#3E8EF0" ${O}/><path d="M8 6 L13 26 L5 27 L3 9Z" fill="#3E8EF0" ${O}/><path d="M-12 1 l0 7 M-4 4 l0 7 M4 4 l0 7 M12 1 l0 7 M6 15 l6 -1 M7 21 l6 -1" stroke="#FFD23F" stroke-width="2.2"/>`;
+  case "medal":return `<path d="M-12 -4 L-2 14 L2 14 L12 -4 L6 -4 L0 8 L-6 -4Z" fill="#3E8EF0" ${O}/><circle cx="0" cy="20" r="8" fill="#FFD23F" ${O}/><path d="M0 15 l1.6 3.4 3.7.4 -2.8 2.5 .8 3.6 -3.3 -1.9 -3.3 1.9 .8 -3.6 -2.8 -2.5 3.7 -.4z" fill="#E0A100"/>`;
+  case "lei":return Array.from({length:7},(_,i)=>{const k=i-3,x=k*6.2,y=2+(9-k*k)*.9;const c=["#FF5A7A","#FFC531","#FF8FC4","#FFFFFF","#FF8A3D","#B48CFF","#FF5A7A"][i];return `<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(r=>`<ellipse cx="0" cy="-3" rx="2.4" ry="3.4" fill="${c}" stroke="${OL}" stroke-width="1.1" transform="rotate(${r})"/>`).join("")}<circle r="1.6" fill="#FFD23F"/></g>`}).join("");
+  case "shades":return `<path d="M-22 -4 H-3 Q-2 8 -12 8 Q-21 8 -22 -4Z M3 -4 H22 Q21 8 12 8 Q2 8 3 -4Z" fill="#262150" ${O}/><path d="M-3 -2 Q0 -4 3 -2" stroke="${OL}" stroke-width="2.4" fill="none"/><path d="M-18 -1 l5 0 M7 -1 l5 0" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>`;
+  default:return ""}}
+function accPos(p,face){const dy=p.sp==="truck"&&p.kind==="monster"?-12:0;
+  if(face)return {mermaid:[60,44,.72],dragon:[60,38,.98],truck:[60,58+dy,.92],flower:[60,p.kind==="tulip"?36:39,.62]}[p.sp];
+  return {mermaid:[60,62,.82],dragon:[60,66,.95],truck:[60,87+dy,.95],flower:[60,59,.7]}[p.sp]}
+function palCore(p,hat,acc){const draw={mermaid:mermaidSVG,dragon:dragonSVG,truck:truckSVG,flower:flowerSVG}[p.sp](p);let hp=HATPOS[p.sp];if(p.sp==='flower'&&p.kind==='tulip')hp=[60,10,.55];if(p.sp==="truck"&&p.kind==="monster")hp=[60,28,.62];
   if(p.sp==="truck"&&(p.kind==="icecream"))hp=[60,-6,.5];if(p.sp==="truck"&&p.kind==="fire")hp=[60,20,.55];
   const hs=hat&&hat!=="none"?`<g transform="translate(${hp[0]-56*hp[2]} ${hp[1]-18*hp[2]}) scale(${hp[2]})">${hatSVG(hat)}</g>`:"";
-  return `<ellipse cx="60" cy="113" rx="40" ry="5" fill="rgba(0,0,0,.13)"/><g class="sb">${draw}${hs}</g>`}
-function palSVG(p,hat="none",cls=""){return `<svg class="snail pal ${cls}" viewBox="0 -14 120 132" aria-hidden="true">${palCore(p,hat)}</svg>`}
+  let as="";if(acc&&acc!=="none"){const ap=accPos(p,acc==="shades");as=`<g transform="translate(${ap[0]} ${ap[1]}) scale(${ap[2]})">${accSVG(acc)}</g>`}
+  return `<ellipse cx="60" cy="113" rx="40" ry="5" fill="rgba(0,0,0,.13)"/><g class="sb">${draw}${as}${hs}</g>`}
+function palSVG(p,hat="none",cls="",acc="none"){return `<svg class="snail pal ${cls}" viewBox="0 -14 120 132" aria-hidden="true">${palCore(p,hat,acc)}</svg>`}

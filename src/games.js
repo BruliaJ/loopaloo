@@ -21,16 +21,18 @@ const GAMES={
  swamp:{name:"Firefly Catch",ic:"✨",cls:"flyI",bg:"linear-gradient(180deg,#14302B,#3F6E55)",how:"Catch the firefly glowing with the word!"}};
 const POWERS={
  world:{flower:["Sunshine sense","The right one wiggles every few seconds."],mermaid:["Bubble shield","Your first 3 wrong taps don't cost a point."],truck:["Turbo time","Every 10 points adds 5 seconds."],dragon:["Fire blast","Catch 3 in a row and every right one on screen pops!"]},
+ acc:{none:["No accessory yet","Buy one in Skins for another power!"],pearls:["Pearl shine","Golden bonus things show up more often."],bowtie:["Dapper start","5 extra seconds on the clock."],scarf:["Cozy calm","Things move a little slower."],medal:["Champion","5 bonus coins at the end."],lei:["Aloha luck","A few more right ones show up."],shades:["Cool focus","The right ones glow."]},
  hat:{none:["No hat yet","Buy a hat in Skins for another power!"],crown:["Royal riches","Every point earns double coins."],wizard:["Slow-mo spell","Everything moves in slow motion."],
   cowboy:["Giant lasso","Everything is bigger and easier to grab. Yee-haw!"],party:["Party mode","Confetti on every catch, plus 5 bonus seconds."],bow:["Bow-nus time","10 extra seconds on the clock."],flower:["Lucky daisy","Golden bonus things pop up worth 3 points."]},
  pen:{berry:["Blue splash","Every 3 in a row adds 1 second."],grape:["Sticky jelly","Things move a little slower."],bubble:["Gum bubble","4 in a row earns a bonus point."],
   neon:["Glow-up","The right ones glow so they're easier to spot."],lava:["Hot streak","Every 5th catch is worth 3 points."],rainbow:["Double rainbow","After 5 in a row, every catch counts double."],glitter:["Glitter coins","Every catch drops an extra coin."]},
  paper:{notebook:["Doodle margin","3 extra seconds."],candy:["Sugar sprinkles","Things show up faster, so there's more to catch."],ocean:["Floaty water","Things float a little slower."],
   chalk:["Eraser","Your first 2 wrong taps get erased (no point lost)."],space:["Zero gravity","Every 15 seconds, everything floats still for 3 seconds."]}};
-const CAT_IC={world:"🌍",hat:"🎩",pen:"🖊️",paper:"📄"};
-function powerList(){return ["world","hat","pen","paper"].map(c=>{if(c==="world"){const w=Wd();return {c,name:w.name,p:POWERS.world[w.id]}}const it=({hat:HATS,pen:PENS,paper:PAPERS})[c][S.eq[c]];const p=POWERS[c][S.eq[c]];return {c,name:it.n,p}})}
+const CAT_IC={world:"🌍",hat:"🎩",acc:"📿",pen:"🖊️",paper:"📄"};
+function powerList(){return ["world","hat","acc","pen","paper"].map(c=>{if(c==="world"){const w=Wd();return {c,name:w.name,p:POWERS.world[w.id]}}const it=({hat:HATS,acc:ACCS,pen:PENS,paper:PAPERS})[c][S.eq[c]];const p=POWERS[c][S.eq[c]];return {c,name:it.n,p}})}
 function gameParams(){const e=S.eq,P={slow:1,big:1,time:30,coinMul:1,shield:0,goldEvery:0,goldPts:3,luck:.42,spawnMul:1,hint:0,glow:0,blast:0,rush:0,combo5:0,freezeEvery:0,perCatch:0,bonus:0,streakSec:0,gum:0,lava:0,rdouble:0,party:0};
   ({flower:()=>P.hint=1,mermaid:()=>P.shield+=3,truck:()=>P.rush=1,dragon:()=>P.blast=1})[Wd().id]?.();
+  ({pearls:()=>P.goldEvery=P.goldEvery?Math.max(3,P.goldEvery-1):5,bowtie:()=>P.time+=5,scarf:()=>P.slow*=.9,medal:()=>P.bonus+=5,lei:()=>P.luck=Math.min(.7,P.luck+.06),shades:()=>P.glow=1})[e.acc]?.();
   ({crown:()=>P.coinMul=2,wizard:()=>P.slow*=.6,cowboy:()=>P.big=1.25,party:()=>{P.party=1;P.time+=5},bow:()=>P.time+=10,flower:()=>P.goldEvery=P.goldEvery?4:5})[e.hat]?.();
   ({berry:()=>P.streakSec=1,grape:()=>P.slow*=.85,bubble:()=>P.gum=1,neon:()=>P.glow=1,lava:()=>P.lava=1,rainbow:()=>P.rdouble=1,glitter:()=>P.perCatch=1})[e.pen]?.();
   ({notebook:()=>P.time+=3,candy:()=>P.spawnMul=1.35,ocean:()=>P.slow*=.88,chalk:()=>P.shield+=2,space:()=>P.freezeEvery=P.freezeEvery?10:15})[e.paper]?.();

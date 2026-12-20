@@ -25,7 +25,9 @@
   --shadow:#09141A; --locked:#33475A; --veil:.4; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 html,body{min-height:100%}
+.book{contain:paint}
 body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;-webkit-tap-highlight-color:transparent;
 }
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
@@ -72,7 +74,12 @@ header.top .wrap{display:flex;align-items:center;gap:8px;padding-block:8px;flex-
 .title .snail{width:96px}.title>span{grid-row:span 2;align-self:center}
 .title .brand{font-family:var(--f-cursive);font-size:clamp(30px,8vw,44px);color:var(--plum);line-height:1.25}
 .title p{margin:0;font-weight:800;color:var(--muted);font-size:15px}
-.regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.regions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stone .prt{font:900 clamp(16px,4.4vw,22px)/1 var(--f-body);color:#262150}
+.printword{font:900 clamp(44px,12vw,72px)/1.1 var(--f-body);letter-spacing:.02em;background:var(--card2);border-radius:20px;padding:8px 26px;box-shadow:0 4px 0 var(--shadow)}
+.modepick{display:grid;gap:12px;width:100%;max-width:520px}
+.modepick .btn{width:100%;display:grid;justify-items:center;gap:2px;padding:14px}
+.modepick .btn small{font-family:var(--f-body);font-weight:800;font-size:14px;opacity:.9}
 .rtab{background:var(--card);border-radius:18px;padding:8px 4px 6px;box-shadow:0 4px 0 var(--shadow);display:grid;justify-items:center;gap:2px;font-family:var(--f-display);font-weight:600;font-size:14px;line-height:1.1;text-align:center}
 .rtab .ic{font-size:26px;line-height:1}
 .rtab small{font-family:var(--f-body);font-weight:900;color:var(--muted);font-size:12px}
@@ -256,7 +263,8 @@ header.top .wrap{display:flex;align-items:center;gap:8px;padding-block:8px;flex-
 .nextstage{display:grid;gap:8px;justify-items:center;background:var(--sun-soft);border-radius:22px;padding:14px 16px;box-shadow:0 5px 0 color-mix(in srgb,var(--sun) 50%,var(--shadow));width:100%;max-width:520px}
 .nextstage b{font-family:var(--f-display);font-size:22px}
 .backbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;width:min(560px,calc(100% - 32px));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-radius:22px;padding:10px;box-shadow:0 6px 18px rgba(20,40,60,.25);flex-wrap:nowrap}
-.backbar .btn.big{font-size:22px;padding:12px 18px;flex:1}
+.backbar .btn.big{font-size:22px;padding:12px 18px;flex:1;white-space:nowrap}
+@media (max-width:420px){.backbar .btn.big{font-size:18px;padding:12px 10px}.backbar .btn{padding:10px 12px;font-size:16px}}
 #shop,#worlds,#book,#maker{padding-bottom:110px}
 .ptile.made{position:relative}.ptile .badge{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--sun);color:#3b2800;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:900;white-space:nowrap;font-family:var(--f-body)}
 .maketile{align-content:center;min-height:120px;border:3px dashed var(--plum);background:var(--card);color:var(--plum)}
@@ -284,8 +292,11 @@ header.top .wrap{display:flex;align-items:center;gap:8px;padding-block:8px;flex-
 .scrollhint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--hintgap,16px) + env(safe-area-inset-bottom,0px));z-index:21;display:flex;align-items:center;gap:4px;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 12px 6px 14px;font-family:var(--f-display);font-weight:600;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.25);animation:hintbob 1.2s ease-in-out infinite;opacity:.92}
 .scrollhint svg{width:18px;height:18px}
 @keyframes hintbob{50%{transform:translateX(-50%) translateY(5px)}}
+.trophy{font-size:64px;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}.trophy.pop{animation:pop .6s backwards .3s}
+.stone .tro{position:absolute;right:-6px;top:-6px;font-size:24px;line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.memflash{animation:fadein .3s}
 .confirm{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(20,30,50,.45);padding:16px}
-.confirm .card{max-width:420px}
+.confirm .card{width:min(420px,100%);max-width:100%}
 .myturn{min-width:min(100%,320px);font-size:clamp(26px,6.5vw,34px)}
 .gplay{font-size:clamp(24px,6vw,32px);padding:16px 36px;animation:pulse 1.4s ease-in-out infinite}
 .game-top .target{order:-1;flex-basis:100%;justify-content:center;font-size:clamp(22px,5vw,30px);padding:8px 22px;background:var(--sun);color:#3b2800;box-shadow:0 5px 0 var(--sun-d)}
@@ -361,7 +372,8 @@ header.top .wrap{display:flex;align-items:center;gap:8px;padding-block:8px;flex-
 .dance .pal .al{transform-origin:100% 0}.dance .pal .ar{transform-origin:0 0}
 @keyframes armw{to{transform:rotate(-18deg)}}
 .chiplabel{justify-self:center;background:var(--card);border-radius:999px;padding:6px 16px;font-family:var(--f-display);font-weight:700;font-size:19px;box-shadow:0 3px 0 var(--shadow)}
-.palrow{display:flex;gap:10px;overflow-x:auto;padding:6px 4px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.col>*{min-width:0;max-width:100%}
+.palrow{contain:paint;max-width:100%;min-width:0;display:flex;gap:10px;overflow-x:auto;padding:6px 4px 12px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
 .ptile{flex:none;width:100px;scroll-snap-align:start;background:var(--card);border-radius:20px;padding:6px 6px 6px;display:grid;justify-items:center;box-shadow:0 4px 0 var(--shadow);font-family:var(--f-display);font-weight:600;font-size:15px;line-height:1.1}
 .ptile .snail{width:84px}
 .ptile.on{box-shadow:0 0 0 4px var(--mint),0 4px 0 var(--mint-d)}
@@ -529,7 +541,8 @@ const REGIONS=[
  {id:"lagoon",name:"Little Letters",ic:"✏️",rc:"#12A386",kind:"letters",lessons:[["i","t","u","w"],["e","l","b","h"],["f","k","r","s"],["j","p","a","d"],["g","o","c","q"],["n","m","v"],["x","y","z"]]},
  {id:"lane",name:"Joined Words",ic:"🔗",rc:"#E0742A",kind:"words",lessons:WORDS},
  {id:"castle",name:"Big Capitals",ic:"👑",rc:"#7A3FE0",kind:"caps",lessons:CAPS},
- {id:"swamp",name:"Story Time",ic:"📖",rc:"#3E8E3A",kind:"story",lessons:STORIES}];
+ {id:"swamp",name:"Story Time",ic:"📖",rc:"#3E8E3A",kind:"story",lessons:STORIES},
+ {id:"print",name:"Print to Cursive",ic:"🔤",rc:"#E8358C",kind:"convert",lessons:[["it","up","we","am"],["cat","dog","sun","hat"],["fish","frog","cake","moon"],["apple","happy","jelly","bubble"],["Max","Zoe","Leo","Texas"],["zebra","pizza","quilt","rainbow"]]}];
 
 /* ===================== SKINS ===================== */
 const SHELLS={
@@ -542,6 +555,7 @@ const SHELLS={
  rainbow:{n:"Rainbow",price:70,a:"#FFF",b:"#FFF",line:"#5A3FB0",rainbow:1},
  gold:{n:"Pure gold",price:100,a:"#FFF2A6",b:"#E0A100",line:"#8A6100",shine:1}};
 const HATS={none:{n:"No hat",price:0},bow:{n:"Big bow",price:20},party:{n:"Party hat",price:25},crown:{n:"Crown",price:40},wizard:{n:"Wizard hat",price:45},cowboy:{n:"Cowboy hat",price:35},flower:{n:"Daisy",price:20}};
+const ACCS={none:{n:"No accessory",price:0},pearls:{n:"Pearl necklace",price:30},bowtie:{n:"Bow tie",price:20},scarf:{n:"Cozy scarf",price:25},medal:{n:"Gold medal",price:40},lei:{n:"Flower lei",price:35},shades:{n:"Cool shades",price:45}};
 const PENS={
  berry:{n:"Blueberry ink",price:0,l:"#2C3AA0",d:"#B4C2FF"},
  grape:{n:"Grape jelly",price:20,l:"#7A3FE0",d:"#C9A8FF"},
@@ -561,7 +575,7 @@ const PAPERS={
 const KEY="loopaloo-v1";
 const fresh=()=>({coins:20,stars:{},done:{},plays:0,region:"lagoon",own:{shell:["classic"],hat:["none"],pen:["berry"],paper:["notebook"]},eq:{shell:"classic",hat:"none",pen:"berry",paper:"notebook"},got:{},world:"",unl:{},buddy:{}});
 let S;try{S=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||"null")||{})}catch(e){S=fresh()}
-delete S.name;if(!S.unl)S.unl={};if(!S.buddy)S.buddy={};
+delete S.name;if(!S.own.acc)S.own.acc=["none"];if(!S.eq.acc)S.eq.acc="none";if(!S.unl)S.unl={};if(!S.buddy)S.buddy={};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -609,7 +623,7 @@ const makerOpen=w=>unl(w)>=ROSTER[w.id].length;
 const buddyIdx=w=>{const b=(S.buddy&&S.buddy[w.id])||0,base=ROSTER[w.id].length;if(b>=base&&b<base+madeBy(w.id).length)return b;return Math.min(b,unl(w)-1)};
 const buddy=()=>allPals(Wd().id)[buddyIdx(Wd())];
 const bn=()=>buddy().n;
-function snailSVG(sk=S.eq,cls="",pal=null){return palSVG(pal||buddy(),sk.hat,cls)}
+function snailSVG(sk=S.eq,cls="",pal=null){return palSVG(pal||buddy(),sk.hat,cls,sk.acc)}
 function mood(el,cls,ms=700){if(!el)return;el.classList.remove("happy","sad");void el.offsetWidth;el.classList.add(cls);setTimeout(()=>el.classList.remove(cls),ms)}
 
 /* ===================== AUDIO ===================== */
@@ -666,11 +680,11 @@ function TracePad(host,word,mode,onDone){
     by=H/2+((L.maxy+L.miny)/2)*U;ox=(W-(L.maxx-L.minx)*U)/2;
     const P=s=>s.map(p=>[ox+(p[0]-L.minx)*U,by-p[1]*U]);
     strokes=[L.main,...L.extra].map(s=>{const pts=P(s);const cum=[0];for(let k=1;k<pts.length;k++)cum.push(cum[k-1]+Math.hypot(pts[k][0]-pts[k-1][0],pts[k][1]-pts[k-1][1]));return {pts,cum,len:cum[cum.length-1],dot:pts.length===1}})}
-  const tol=()=>Math.max(30,U*(mode==="solo"?.6:.5));
+  const tol=()=>Math.max(30,U*(mode==="solo"||mode==="memory"?.6:.5));
   const lw=()=>Math.max(5,U*.13);
   function draw(){paperBG(ctx,W,H,pp);guideLines(ctx,W,by,U,pp);
     const gc=pp.dark?"rgba(255,255,255,.18)":"rgba(40,60,120,.12)";
-    strokes.forEach((s,k)=>{ if(mode==="demo")return;
+    strokes.forEach((s,k)=>{ if(mode==="demo"||mode==="memory")return;
       if(s.dot){ctx.fillStyle=gc;ctx.beginPath();ctx.arc(s.pts[0][0],s.pts[0][1],lw()*(mode==="solo"?.7:1.3),0,7);ctx.fill();return}
       ctx.save();ctx.strokeStyle=gc;ctx.lineCap="round";ctx.lineJoin="round";ctx.lineWidth=mode==="solo"?lw()*.5:lw()*2.6;if(mode==="solo")ctx.setLineDash([2,lw()*1.1]);
       ctx.beginPath();s.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.stroke();ctx.restore();
@@ -689,7 +703,7 @@ function TracePad(host,word,mode,onDone){
   function placeTip(){if(mode==="demo"&&!demoOn&&!st.done){tip.style.opacity=0;return}
     if(st.done&&mode!=="demo"){tip.style.opacity=0;return}
     const s=strokes[Math.min(st.s,strokes.length-1)];const p=s.dot?s.pts[0]:s.pts[Math.min(st.i,s.pts.length-1)];
-    tip.style.opacity=mode==="solo"?0:1;const sw=Math.max(40,Math.min(70,U*.75));tip.style.width=sw+"px";tip.style.left=(p[0]-sw*.25)+"px";tip.style.top=(p[1]-lw()*.5)+"px"}
+    tip.style.opacity=mode==="solo"||mode==="memory"?0:1;const sw=Math.max(40,Math.min(70,U*.75));tip.style.width=sw+"px";tip.style.left=(p[0]-sw*.25)+"px";tip.style.top=(p[1]-lw()*.5)+"px"}
   let demoOn=false;
   async function demo(){demoOn=true;tip.style.opacity=1;st.done=false;
     for(let k=0;k<strokes.length;k++){if(dead)return;st.s=k;const s=strokes[k];
@@ -741,6 +755,7 @@ function stoneFace(r,i){const L=r.lessons[i];
   if(r.kind==="letters")return `<span class="lbl" data-w="${L.join(" ")}"></span>`;
   if(r.kind==="words")return `<span class="emo">${L[0][1]}${L[1][1]}</span>`;
   if(r.kind==="caps")return `<span class="lbl" data-w="${typeof L==="string"?L.slice(0,3).split("").join(" "):L.names[1]}"></span>`;
+  if(r.kind==="convert")return `<span class="prt">${esc(L[0])}</span>`;
   return `<span class="emo">${L.e}</span>`}
 const EM=(x,y,e,sz=34,cls="",st="")=>`<text x="${x}" y="${y}" font-size="${sz}" text-anchor="middle" class="${cls}" style="${st}">${e}</text>`;
 const ART={
@@ -790,11 +805,11 @@ function renderMap(){if(!S.world)return show("worlds");const r=R(),wd=Wd();
     <div class="sign">${r.name}</div>`;
   r.lessons.forEach((_,i)=>{const k=lkey(r.id,i),locked=i>0&&!S.done[lkey(r.id,i-1)],stars=S.stars[k]||0;
     html+=`<button class="stone ${locked?"locked":""} ${S.done[k]?"done":""} ${i===cur&&!locked?"current":""}" style="left:${pos[i][0]/w*100}%;top:${pos[i][1]/h*100}%;--rc:${r.rc}" data-i="${i}" ${locked?'aria-disabled="true"':""} aria-label="${esc(lessonName(r,i))}${locked?" (locked)":""}">
-      <span class="num">${r.kind==="story"?"Story "+(i+1):"Lesson "+(i+1)}</span>${stoneFace(r,i)}${S.done[k]?`<span class="st">${[1,2,3].map(s=>STAR(s<=stars)).join("")}</span>`:""}</button>`});
+      <span class="num">${r.kind==="story"?"Story "+(i+1):"Lesson "+(i+1)}</span>${stoneFace(r,i)}${S.trophy&&S.trophy[k]?`<span class="tro">🏆</span>`:""}${S.done[k]?`<span class="st">${[1,2,3].map(s=>STAR(s<=stars)).join("")}</span>`:""}</button>`});
   const ap=pos[cur];html+=`<div class="avatar bob" style="left:${(ap[0]+(ap[0]<200?70:-70))/w*100}%;top:${(ap[1]+30)/h*100}%">${snailSVG()}</div></div>`;
   $("#world").innerHTML=html;
   $("#world").querySelectorAll(".lbl[data-w]").forEach(el=>{const t=cursiveText(el.dataset.w,44);t.style.columnGap="2px";el.appendChild(t)});
-  $("#world").querySelectorAll(".stone").forEach(b=>b.onclick=()=>{if(b.classList.contains("locked")){sfx.bad();toast("Finish the lesson before this one first!");return}startLesson(r,+b.dataset.i)});
+  $("#world").querySelectorAll(".stone").forEach(b=>b.onclick=()=>{if(b.classList.contains("locked")){sfx.bad();toast("Finish the lesson before this one first!");return}const i=+b.dataset.i;if((S.stars[lkey(r.id,i)]||0)===3)chooseMode(r,i);else startLesson(r,i)});
   $("#playBtn").onclick=()=>startLesson(r,cur);
   const nb=$("#nextBanner");nb.hidden=!trackDone(r);
   if(trackDone(r)){const t=nextTrack(r);
@@ -803,13 +818,23 @@ function renderMap(){if(!S.world)return show("worlds");const r=R(),wd=Wd();
     if(t){$("#nbGo").onclick=()=>goTrack(t);$("#playBtn").textContent="Play again";}
     else{$("#nbW").onclick=()=>{S.world=nextWorld().id;save();bdNow="";show("map")};$("#nbM").onclick=()=>show("mine")}}
   else $("#playBtn").textContent="Play!";
-  const gm=GAMES[r.id];$("#gameBtn").innerHTML=`${gm.ic} ${gm.name}`;$("#gameBtn").onclick=()=>startGame(r.id);renderBackdrop(Wd().id)}
-function lessonName(r,i){const L=r.lessons[i];if(r.kind==="letters")return "Letters "+L.join(", ");if(r.kind==="words")return "Words: "+L.map(w=>w[0]).join(", ");if(r.kind==="caps")return typeof L==="string"?"Capitals "+L.split("").join(", "):"Capital names and sentences";return L.t}
+  const gid=GAMES[r.id]?r.id:"lane",gm=GAMES[gid];$("#gameBtn").innerHTML=`${gm.ic} ${gm.name}`;$("#gameBtn").onclick=()=>startGame(gid);renderBackdrop(Wd().id)}
+function chooseMode(r,i){const k=lkey(r.id,i),has=S.trophy&&S.trophy[k];const d=document.createElement("div");d.className="confirm";
+  d.innerHTML=`<div class="card"><h2>${esc(lessonName(r,i))}</h2><p class="hint">${has?"You already won this trophy. Play again for fun!":"You got 3 stars here, so the Challenge is open!"}</p><div class="row ctr"><button class="btn sun big gplay" id="mdCh">🏆 Challenge</button><button class="btn mint" id="mdPr">Practice</button><button class="btn alt" id="mdX">Cancel</button></div></div>`;
+  document.body.appendChild(d);d.querySelector("#mdCh").onclick=()=>{d.remove();startLesson(r,i,{challenge:1})};d.querySelector("#mdPr").onclick=()=>{d.remove();startLesson(r,i)};d.querySelector("#mdX").onclick=()=>d.remove()}
+function lessonName(r,i){const L=r.lessons[i];if(r.kind==="letters")return "Letters "+L.join(", ");if(r.kind==="words")return "Words: "+L.map(w=>w[0]).join(", ");if(r.kind==="caps")return typeof L==="string"?"Capitals "+L.split("").join(", "):"Capital names and sentences";if(r.kind==="convert")return "Print to cursive: "+L.join(", ");return L.t}
 
 /* ===================== LESSON ENGINE ===================== */
 let pad=null;function killPad(){if(pad){pad.kill();pad=null}try{speechSynthesis.cancel()}catch(e){}}
 let LS=null;
-function startLesson(r,i){killPad();const L=r.lessons[i];const steps=[];
+function startLesson(r,i,opt={}){killPad();const L=r.lessons[i];const steps=[];
+  if(r.kind==="convert"){if(!opt.challenge)steps.push({t:"modePick"});shuffle(L).forEach(w=>steps.push({t:"convert",w}));
+    LS={r,i,steps,k:0,oops:0,miss:0,hard:opt.challenge?1:0,challenge:opt.challenge?1:0};show("lesson");$("#walker").innerHTML=snailSVG();runStep();return}
+  if(opt.challenge){
+    const items=r.kind==="letters"?L:r.kind==="words"?L.map(x=>x[0]):r.kind==="caps"?(typeof L==="string"?L.split(""):L.names):r.kind==="custom"?L.words:null;
+    if(items){steps.push({t:"chIntro",r});shuffle(items).forEach(w=>steps.push({t:"memory",w}))}
+    else{steps.push({t:"chIntro",r},{t:"cover",s:L});L.pages.forEach((p,k)=>steps.push({t:"page",s:L,p,k,hard:1}));L.qs.forEach(q=>steps.push({t:"storyQ",s:L,q}));steps.push({t:"fixCap",sent:pick(L.pages.map(p=>p[0]).filter(t=>t.split(" ").length>3)),s:L})}
+    LS={r,i,steps,k:0,oops:0,miss:0,challenge:1};show("lesson");$("#walker").innerHTML=snailSVG();runStep();return}
   if(r.kind==="letters"){L.forEach(c=>{steps.push({t:"watch",w:c,cue:CUES[c]},{t:"trace",w:c},{t:"solo",w:c})});
     const learned=REGIONS[0].lessons.slice(0,i+1).flat();shuffle(L.concat(shuffle(L)).slice(0,4)).forEach((c,k)=>steps.push(k%2?{t:"spotCur",c,pool:learned}:{t:"spotPrint",c,pool:learned}))}
   if(r.kind==="words"){L.forEach(([w,e])=>steps.push({t:"watch",w,cue:`Watch ${bn()} link the letters in ${w}. The pen never lifts until the dots and crosses at the end!`},{t:"trace",w}));
@@ -829,7 +854,7 @@ function next(){LS.k++;if(LS.k>=LS.steps.length)return finish();runStep()}
 function bubble(text){return `<div class="bubble"><span class="bs">${snailSVG()}</span><p>${text}</p></div>`}
 function runStep(){killPad();progress();const s=LS.steps[LS.k];const stg=$("#stage");
   const card=document.createElement("div");card.className="card";stg.innerHTML="";stg.appendChild(card);
-  ({watch:stWatch,trace:stTrace,solo:stTrace,spotCur:stSpotCur,spotPrint:stSpotPrint,readWord:stReadWord,capspot:stCapSpot,fixCap:stFixCap,rule:stRule,cover:stCover,page:stPage,storyQ:stStoryQ})[s.t](card,s)}
+  ({watch:stWatch,trace:stTrace,solo:stTrace,spotCur:stSpotCur,spotPrint:stSpotPrint,readWord:stReadWord,capspot:stCapSpot,modePick:stModePick,convert:stConvert,memory:stMemory,chIntro:stChIntro,fixCap:stFixCap,rule:stRule,cover:stCover,page:stPage,storyQ:stStoryQ})[s.t](card,s)}
 const spokenName=w=>w.length===1?`the letter ${w}`:w;
 function scramble(w){if(w.length<3)return w+w.slice(-1);for(let k=0;k<8;k++){const m=shuffle(w.slice(1,-1).split("")).join("");const r=w[0]+m+w.slice(-1);if(r!==w)return r}return w[0]+w.slice(1).split("").reverse().join("")}
 function capCue(c){const T={A:"Capital A is a big round a with a tall stick.",C:"Capital C is a giant cookie bite that reaches the top line.",I:"Capital I curls up, swoops down, and loops back.",L:"Capital L has a little loop at the bottom like a slide.",M:"Capital M has three tall humps.",N:"Capital N has two tall humps.",O:"Capital O is a big round O with a tiny bow on top.",Q:"Cursive capital Q looks like a number 2. Silly!",S:"Capital S zooms up, loops, and rolls down.",T:"Capital T: wavy hat on top, stick down the middle. Do the hat at the end!",F:"Capital F is like T with an extra little line across.",Z:"Capital Z zigs, zags, and dangles a loop below.",H:"Capital H: two tall sticks, then a bridge across.",K:"Capital K: a tall stick, then a kick!",X:"Capital X: a hump and a swoop, then a slash."};return (T[c]||`Capital ${c} is big and tall. It touches the top line.`)+" Capitals start names and sentences."}
@@ -890,38 +915,69 @@ function cursiveText(t,h){const box=document.createElement("span");box.className
 function wordsHTML(t){return t.split(" ").map(w=>`<span class="w">${esc(w)}</span>`).join(" ")}
 function stCover(card,s){const st=s.s;card.innerHTML=`<div class="mode">Story time</div><div class="scene" style="background:${st.bg}"><span>${st.e}</span><span>${Wd().ic}</span></div><h2 class="storytext" style="font-size:clamp(28px,7vw,44px)">${esc(st.t)}</h2>${bubble("Read each page in cursive. Tap a word to hear it, or peek at the print if you get stuck.")}<button class="btn mint big" id="go">Start reading</button>`;
   card.querySelector("#go").onclick=()=>next()}
+function stModePick(card){
+  card.innerHTML=`<div class="mode">Print to Cursive</div><div class="printword">cat</div>${bubble("You'll see a word in regular print. Write it in cursive! How do you want to play?")}
+   <div class="modepick"><button class="btn mint big" id="mEasy">🙂 Easy<small>A dotted cursive guide to trace</small></button><button class="btn sun big" id="mHard">💪 Hard<small>No guide · double coins and a trophy</small></button></div>`;
+  card.querySelector("#mEasy").onclick=()=>{LS.hard=0;LS.challenge=0;next()};card.querySelector("#mHard").onclick=()=>{LS.hard=1;LS.challenge=1;next()}}
+function stConvert(card,s){let peeks=0;const hard=LS.hard;
+  card.innerHTML=`<div class="mode">${hard?"💪 Hard · ":""}Write it in cursive</div><div class="row ctr"><div class="printword">${esc(s.w)}</div><button class="speak" aria-label="Hear the word">${SPEAK}</button></div>
+   <div class="padhost" style="width:100%;display:grid;justify-items:center"></div><div class="feedback" id="fb">${hard?"No guide! Start at the green dot.":"Follow the dotted guide. Start at the green dot."}</div>
+   <div class="row ctr">${hard?`<button class="btn alt sm" id="peek">👀 Show me (−1)</button>`:""}<button class="btn alt sm" id="redo">↻ Start over</button><button class="btn alt sm" id="skip">Skip</button></div>`;
+  const host=card.querySelector(".padhost"),fb=card.querySelector("#fb");
+  const make=()=>{killPad();host.innerHTML="";pad=TracePad(host,s.w,hard?"memory":"solo",st=>{LS.oops+=Math.min(st.oops,4)+peeks*2;sfx.good();st.oops||peeks?streak(0):streak(1);
+    fb.textContent=pick(hard?["You turned print into cursive!","No guide needed. Wow!","Cursive champion!"]:["Beautiful cursive!","You did it!","So smooth!"]);fb.className="feedback good";if(s.w.length===1)S.got[s.w]=1;setTimeout(next,1100)});pad.setFb(fb)};
+  make();say(s.w);card.querySelector(".speak").onclick=()=>say(s.w);
+  if(hard)card.querySelector("#peek").onclick=()=>{peeks++;killPad();host.innerHTML="";const big=document.createElement("div");big.className="big-cur memflash";big.appendChild(cursiveCanvas(s.w,170));host.appendChild(big);fb.textContent="Here it is in cursive…";setTimeout(()=>{if(card.isConnected){make();fb.textContent="Now you try!"}},2000)};
+  card.querySelector("#redo").onclick=()=>{pad&&pad.reset();fb.textContent="Fresh page! Start at the green dot.";fb.className="feedback"};
+  card.querySelector("#skip").onclick=()=>{LS.oops+=3;streak(0);next()}}
+function stChIntro(card,s){const story=s.r.kind==="story";
+  card.innerHTML=`<div class="mode">🏆 Challenge</div><div class="trophy">🏆</div><h2>${story?"Read it all by yourself!":"Write it from memory!"}</h2>
+   ${bubble(story?"No peeking and no read-aloud this time. Read the cursive on your own, then answer the questions.":"Each one shows for 3 seconds, then disappears. Write it on plain paper with no guide. You can peek, but it costs you!")}
+   <div class="actions"><button class="btn sun big gplay" id="go">I'm ready!</button></div>`;card.querySelector("#go").onclick=()=>next()}
+function stMemory(card,s){let peeks=0;
+  card.innerHTML=`<div class="mode">🏆 Challenge · write it from memory</div><div class="feedback" id="fb">Remember this!</div><div class="padhost" style="width:100%;display:grid;justify-items:center;min-height:180px"></div>
+   <div class="row ctr"><button class="btn alt sm" id="peek">👀 Peek (−1)</button><button class="btn alt sm" id="redo">↻ Start over</button></div>`;
+  const host=card.querySelector(".padhost"),fb=card.querySelector("#fb");
+  const flash=(ms,then)=>{killPad();host.innerHTML="";const big=document.createElement("div");big.className="big-cur memflash";big.appendChild(cursiveCanvas(s.w,170));host.appendChild(big);
+    let n=Math.round(ms/1000);fb.textContent=`Remember it… ${n}`;fb.className="feedback";const t=setInterval(()=>{n--;if(n>0)fb.textContent=`Remember it… ${n}`;else{clearInterval(t);then()}},1000);card._t=t};
+  const write=()=>{if(!card.isConnected)return;host.innerHTML="";fb.textContent="Now write it! Start at the green dot.";fb.className="feedback";
+    pad=TracePad(host,s.w,"memory",st=>{LS.oops+=Math.min(st.oops,4)+peeks*2;sfx.good();st.oops||peeks?streak(0):streak(1);fb.textContent=pick(["From memory! Amazing!","Wow, no guide needed!","Champion writing!"]);fb.className="feedback good";if(s.w.length===1)S.got[s.w]=1;setTimeout(next,1100)});pad.setFb(fb)};
+  flash(3000,write);say(s.w.length===1?(/[A-Z]/.test(s.w)?"Capital "+s.w:s.w):s.w);
+  card.querySelector("#peek").onclick=()=>{peeks++;clearInterval(card._t);flash(2000,write)};
+  card.querySelector("#redo").onclick=()=>{pad&&pad.reset();fb.textContent="Fresh page! Start at the green dot.";fb.className="feedback"}}
 function stPage(card,s){const [text,art]=s.p;
   card.innerHTML=`<div class="mode">${esc(s.s.t)} · page ${s.k+1} of ${s.s.pages.length}</div><div class="scene" style="background:${s.s.bg}">${graphemes(art).map(g=>`<span>${g}</span>`).join("")}</div>
    <div class="storytext"></div><div class="print" hidden>${esc(text)}</div>
-   <div class="actions"><button class="btn mint big gplay" id="go">Next →</button><button class="speak" aria-label="Read it to me">${SPEAK}</button><button class="btn alt" id="peek">👀 Peek</button></div>`;
+   <div class="actions"><button class="btn mint big gplay" id="go">Next →</button>${s.hard?"":`<button class="speak" aria-label="Read it to me">${SPEAK}</button><button class="btn alt" id="peek">👀 Peek</button>`}</div>`;
   card.querySelector(".storytext").appendChild(cursiveText(text,innerWidth<560?92:118));
-  card.querySelectorAll(".storytext .w").forEach(w=>w.onclick=()=>{w.classList.add("tap");say(w.dataset.say);setTimeout(()=>w.classList.remove("tap"),900)});
-  card.querySelector(".speak").onclick=()=>say(text,.8);card.querySelector("#peek").onclick=()=>{card.querySelector(".print").hidden=false};card.querySelector("#go").onclick=()=>next()}
+  card.querySelectorAll(".storytext .w").forEach(w=>w.onclick=()=>{w.classList.add("tap");if(!s.hard)say(w.dataset.say);setTimeout(()=>w.classList.remove("tap"),900)});
+  if(!s.hard)card.querySelector(".speak").onclick=()=>say(text,.8);if(!s.hard)card.querySelector("#peek").onclick=()=>{card.querySelector(".print").hidden=false};card.querySelector("#go").onclick=()=>next()}
 function stStoryQ(card,s){const [q,a,wrong]=s.q;const opts=shuffle([a,...wrong]);
   card.innerHTML=`<div class="mode">${esc(s.s.t)} · question</div>${bubble(esc(q))}<div class="opts" style="grid-template-columns:1fr">${opts.map(o=>`<button class="opt sent" data-v="${esc(o)}" aria-label="${esc(o)}"></button>`).join("")}</div><div class="feedback"></div><p class="hint">The answers are in cursive. Read carefully!</p>`;
   card.querySelectorAll(".opt.sent").forEach(b=>b.appendChild(cursiveText(b.dataset.v,66)));
   say(q);quizWire(card,a)}
 
 /* ===================== REWARD ===================== */
-function finish(){killPad();const {r,i}=LS;const k=lkey(r.id,i);const pen=LS.oops+LS.miss*2;const stars=pen<=2?3:pen<=7?2:1;
-  const first=!S.done[k];S.done[k]=true;S.stars[k]=Math.max(S.stars[k]||0,stars);const coins=10+stars*5;S.coins+=coins;S.plays=(S.plays||0)+1;
+function finish(){killPad();const {r,i}=LS;const k=lkey(r.id,i);const pen=LS.oops+LS.miss*2;const stars=pen<=2?3:pen<=7?2:1;const ch=!!LS.challenge;
+  S.trophy=S.trophy||{};const wonTrophy=ch&&stars>=2&&!S.trophy[k];if(ch&&stars>=2)S.trophy[k]=1;
+  const first=!S.done[k];S.done[k]=true;S.stars[k]=Math.max(S.stars[k]||0,stars);const coins=(10+stars*5)*(ch?2:1);S.coins+=coins;S.plays=(S.plays||0)+1;
   if(r.kind==="words")r.lessons[i].forEach(w=>S.got["w:"+w[0]]=1);if(r.kind==="story")S.got["s:"+i]=1;if(r.kind==="custom")r.lessons[0].words.forEach(w=>{if(w.length===1)S.got[w]=1});
-  let gift=null;if(S.plays%3===0){const pool=[];[["hat",HATS],["pen",PENS],["paper",PAPERS]].forEach(([cat,set])=>Object.keys(set).forEach(id=>{if(!S.own[cat].includes(id))pool.push([cat,id,set[id]])}));if(pool.length){gift=pick(pool);S.own[gift[0]].push(gift[1])}}
+  let gift=null;if(S.plays%3===0){const pool=[];[["hat",HATS],["acc",ACCS],["pen",PENS],["paper",PAPERS]].forEach(([cat,set])=>Object.keys(set).forEach(id=>{if(!S.own[cat].includes(id))pool.push([cat,id,set[id]])}));if(pool.length){gift=pick(pool);S.own[gift[0]].push(gift[1])}}
   const wd=Wd(),before=unl(wd);S.unl[wd.id]=Math.min(ROSTER[wd.id].length,before+PER);const newPals=ROSTER[wd.id].slice(before,unl(wd));
   save();renderHUD();show("reward");const nextOpen=i+1<r.lessons.length;
-  $("#reward").innerHTML=`<div class="card reward"><div class="rays"></div><h2>${pick(["Lesson complete!","You did it!","Loop-de-loo-hoo!"])}</h2><div class="bigstars">${[1,2,3].map(s=>STAR(s<=stars)).join("")}</div><div class="coinsup">+${coins} coins</div>
-   ${!nextOpen&&r.kind!=="custom"?nextStageHTML(r):""}<div class="row ctr">${nextOpen?`<button class="btn mint big gplay" id="nx">Next lesson →</button>`:""}<button class="btn alt" id="mp">🗺️ Map</button><button class="btn sun" id="sk">🎩 Skins</button></div>
+  $("#reward").innerHTML=`<div class="card reward"><div class="rays"></div><h2>${ch?(stars>=2?(r.kind==="convert"?"💪 Hard mode complete!":"🏆 Challenge complete!"):"Good try! Get 2 stars to win the trophy"):pick(["Lesson complete!","You did it!","Loop-de-loo-hoo!"])}</h2>${wonTrophy?`<div class="trophy pop">🏆</div><b class="sticker" style="font-family:var(--f-display)">You won a trophy!</b>`:""}<div class="bigstars">${[1,2,3].map(s=>STAR(s<=stars)).join("")}</div><div class="coinsup">+${coins} coins</div>
+   ${!nextOpen&&r.kind!=="custom"?nextStageHTML(r):""}${!ch&&stars===3&&!S.trophy[k]&&r.kind!=="custom"?`<button class="btn sun big gplay" id="chGo">${r.kind==="convert"?"💪 Try Hard mode":"🏆 Try the Challenge"}</button>`:""}<div class="row ctr">${nextOpen?`<button class="btn mint big ${!ch&&stars===3&&!S.trophy[k]?"":"gplay"}" id="nx">Next lesson →</button>`:""}<button class="btn alt" id="mp">🗺️ Map</button><button class="btn sun" id="sk">🎩 Skins</button></div>
    <div class="dance">${snailSVG()}</div>
    ${newPals.length?`<b style="font-family:var(--f-display);font-size:20px">New pals joined you!</b><div class="newpals">${newPals.map(p=>`<div class="ptile">${palSVG(p,"none","")}<span>${esc(p.n)}</span></div>`).join("")}</div>`:""}
    ${gift?`<div class="gift"><div class="prev">${giftPreview(gift)}</div><div>Surprise gift! ${esc(bn())} found a <b>${esc(gift[2].n)}</b>. Wear it in Skins.</div></div>`:`<p class="hint">Every 3rd lesson hides a surprise gift. ${3-S.plays%3} to go!</p>`}
    </div>`;
   sfx.win();confetti();
-  if(nextOpen)$("#nx").onclick=()=>startLesson(r,i+1);
+  if(nextOpen)$("#nx").onclick=()=>startLesson(r,i+1);if($("#chGo"))$("#chGo").onclick=()=>startLesson(r,i,{challenge:1});
   if(!nextOpen&&r.kind!=="custom")wireNextStage(r);$("#mp").onclick=()=>show(r.kind==="custom"?"mine":"map");$("#sk").onclick=()=>show("shop")}
 function nextStageHTML(r){const t=nextTrack(r);if(t)return `<div class="nextstage"><b>🎉 You finished ${esc(r.name)}!</b><span>Ready for the next stage?</span><button class="btn mint big gplay" id="nsGo">${t.ic} ${esc(t.name)} ▶</button></div>`;
   const w=nextWorld();return `<div class="nextstage"><b>🏆 You finished every lesson!</b><span>Try a new world and collect new pals.</span><button class="btn mint big gplay" id="nsW">${w.ic} ${esc(w.name)} ▶</button></div>`}
 function wireNextStage(r){const t=nextTrack(r);if(t)$("#nsGo").onclick=()=>goTrack(t);else $("#nsW").onclick=()=>{S.world=nextWorld().id;save();bdNow="";show("map")}}
-function giftPreview([cat,id]){if(cat==="shell")return snailSVG({...S.eq,shell:id});if(cat==="hat")return snailSVG({...S.eq,hat:id});return `<div style="font-size:44px;text-align:center">${cat==="pen"?"🖊️":"📄"}</div>`}
+function giftPreview([cat,id]){if(cat==="shell")return snailSVG({...S.eq,shell:id});if(cat==="hat")return snailSVG({...S.eq,hat:id});if(cat==="acc")return snailSVG({...S.eq,acc:id});return `<div style="font-size:44px;text-align:center">${cat==="pen"?"🖊️":"📄"}</div>`}
 function confetti(){const c=$("#fx"),x=c.getContext("2d");const dpr=Math.min(2,devicePixelRatio||1);c.width=innerWidth*dpr;c.height=innerHeight*dpr;x.setTransform(dpr,0,0,dpr,0,0);
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
   const P=Array.from({length:140},()=>({x:innerWidth/2+(Math.random()-.5)*120,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*6+4,c:pick(["#FF4D8D","#FFD93D","#3EA6FF","#4CD964","#8E5BFF","#FF9E2C"]),a:Math.random()*6,loop:Math.random()<.35}));
@@ -930,7 +986,7 @@ function confetti(){const c=$("#fx"),x=c.getContext("2d");const dpr=Math.min(2,d
     if(now-t0<3200)requestAnimationFrame(f);else x.clearRect(0,0,innerWidth,innerHeight)})(t0)}
 
 /* ===================== SHOP ===================== */
-const CATS=[["hat","Hats",HATS],["pen","Pens",PENS],["paper","Paper",PAPERS]];
+const CATS=[["hat","Hats",HATS],["acc","Accessories",ACCS],["pen","Pens",PENS],["paper","Paper",PAPERS]];
 function keepPlaying(){const r=R();startLesson(r,nextIdx(r))}
 function renderShop(){const sb=$("#shopBack");sb.innerHTML=`<button class="btn mint big gplay" id="sbKeep">▶ Keep playing</button>`+(lastGame?`<button class="btn mint" id="sbGame">▶ Play ${esc(GAMES[lastGame].name)} again</button>`:"")+`<button class="btn alt" id="sbMap">🗺️ Back to map</button>`;
   if(lastGame)$("#sbGame").onclick=()=>startGame(lastGame);$("#sbMap").onclick=()=>show("map");$("#sbKeep").onclick=keepPlaying;const pv=$("#shopPreview");pv.innerHTML=`<div class="dance">${snailSVG()}</div><div style="display:grid;gap:8px;min-width:0"><b class="cur" style="font-size:22px;color:var(--plum)">Hi, I'm ${esc(bn())}!</b><div class="ppv"></div></div>`;
@@ -938,7 +994,7 @@ function renderShop(){const sb=$("#shopBack");sb.innerHTML=`<button class="btn m
   $("#shopBody").innerHTML=CATS.map(([cat,label,set])=>`<div class="section-title"><h2>${label}</h2></div><div class="shop">${Object.entries(set).map(([id,it])=>{const own=S.own[cat].includes(id),eq=S.eq[cat]===id;
     return `<div class="item ${eq?"equipped":""}"><div class="ico" data-cat="${cat}" data-id="${id}"></div><h3>${esc(it.n)}</h3><p class="pw"><b>🎮 ${esc(POWERS[cat][id][0])}</b><br>${esc(POWERS[cat][id][1])}</p>${eq?`<button class="btn mint" disabled>Wearing</button>`:own?`<button class="btn mint" data-eq="${cat}:${id}">Use</button>`:`<button class="btn sun ${S.coins<it.price?"poor":""}" data-buy="${cat}:${id}" ${S.coins<it.price?'aria-disabled="true"':""}><svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="url(#gCoin)" stroke="#B87400" stroke-width="1.5"/></svg> ${it.price}</button>`}</div>`}).join("")}</div>`).join("");
   $("#shopBody").querySelectorAll(".ico").forEach(el=>{const {cat,id}=el.dataset;
-    if(cat==="shell")el.innerHTML=snailSVG({...S.eq,shell:id});else if(cat==="hat")el.innerHTML=snailSVG({...S.eq,hat:id});else mini(el,"loop",cat==="pen"?{pen:PENS[id]}:{paper:PAPERS[id]})});
+    if(cat==="shell")el.innerHTML=snailSVG({...S.eq,shell:id});else if(cat==="hat")el.innerHTML=snailSVG({...S.eq,hat:id});else if(cat==="acc")el.innerHTML=snailSVG({...S.eq,acc:id});else mini(el,"loop",cat==="pen"?{pen:PENS[id]}:{paper:PAPERS[id]})});
   $("#shopBody").querySelectorAll("[data-eq]").forEach(b=>b.onclick=()=>{const [c,id]=b.dataset.eq.split(":");S.eq[c]=id;save();sfx.pop();renderShop();renderHUD();mood($("#shopPreview .dance"),"happy")});
   $("#shopBody").querySelectorAll("[data-buy]").forEach(b=>b.onclick=()=>{const [c,id]=b.dataset.buy.split(":");const it=CATS.find(x=>x[0]===c)[2][id];if(S.coins<it.price){sfx.bad();toast(`You need ${it.price-S.coins} more coins. Finish a lesson or play a game to earn them!`);return}S.coins-=it.price;S.own[c].push(id);S.eq[c]=id;save();sfx.coin();toast(`New ${it.n}!`);renderShop();renderHUD();confetti()})}
 function mini(el,word,o={}){const pen=o.pen||PENS[S.eq.pen],pp=o.paper||PAPERS[S.eq.paper];const W=el.clientWidth||220,H=el.clientHeight||84;const dpr=Math.min(2,devicePixelRatio||1);
@@ -948,9 +1004,10 @@ function mini(el,word,o={}){const pen=o.pen||PENS[S.eq.pen],pp=o.paper||PAPERS[S
   el.innerHTML="";el.appendChild(c);el.style.borderRadius="14px";el.style.overflow="hidden"}
 
 /* ===================== STICKER BOOK ===================== */
+function trophyCount(){return Object.keys(S.trophy||{}).length}
 function renderBook(){const bb=$("#bookBack");bb.innerHTML=S.world?`<button class="btn mint big gplay" id="bbKeep">▶ Keep playing</button>`:"";if(S.world)$("#bbKeep").onclick=keepPlaying;const low="abcdefghijklmnopqrstuvwxyz".split(""),caps="ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
   const n=low.filter(c=>S.got[c]).length+caps.filter(c=>S.got[c]).length;
-  $("#bookBody").innerHTML=`<p class="hint" style="background:var(--card);border-radius:14px;padding:8px 14px;max-width:none;margin-bottom:12px">${n} of 52 letter stickers collected. Tap any sticker you've earned to hear it.</p>
+  $("#bookBody").innerHTML=`<p class="hint" style="background:var(--card);border-radius:14px;padding:8px 14px;max-width:none;margin-bottom:12px">${n} of 52 letter stickers collected · 🏆 ${trophyCount()} challenge ${trophyCount()===1?"trophy":"trophies"}. Tap any sticker you've earned to hear it.</p>
    <div class="section-title"><h2 style="font-size:20px">Little letters</h2></div><div class="book" id="bLow"></div>
    <div class="section-title"><h2 style="font-size:20px">Capitals</h2></div><div class="book" id="bCap"></div>
    <div class="section-title"><h2 style="font-size:20px">Words &amp; stories</h2></div><div class="book" id="bW"></div>
@@ -1042,9 +1099,11 @@ function listen(b){const inp=$("#"+b.dataset.for);
 
 /* ===================== SCROLL HINT ===================== */
 function updateHint(){const h=$("#scrollHint");if(!h)return;const more=document.documentElement.scrollHeight-(scrollY+innerHeight);
-  const bars=[...document.querySelectorAll(".actions,.backbar")].filter(e=>e.offsetParent!==null&&e.getBoundingClientRect().bottom>innerHeight-140);
+  const bars=[...document.querySelectorAll(".actions,.backbar")].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().bottom>innerHeight-140);
   const gap=bars.length?Math.max(16,innerHeight-Math.min(...bars.map(e=>e.getBoundingClientRect().top))+8):16;
-  h.style.setProperty("--hintgap",gap+"px");h.hidden=more<60||!!document.querySelector(".confirm,.party")}
+  h.style.setProperty("--hintgap",gap+"px");
+  const writing=LS&&!$("#lesson").hidden&&["trace","solo","memory","convert"].includes((LS.steps[LS.k]||{}).t);
+  h.hidden=more<60||writing||!!document.querySelector(".confirm,.party")}
 addEventListener("scroll",updateHint,{passive:true});addEventListener("resize",updateHint);
 new MutationObserver(()=>requestAnimationFrame(updateHint)).observe(document.querySelector("main"),{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
 $("#scrollHint").onclick=()=>scrollBy({top:innerHeight*.6,behavior:"smooth"});
