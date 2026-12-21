@@ -209,7 +209,7 @@ header.top .wrap{display:flex;align-items:center;gap:8px;padding-block:8px;flex-
 .bk .snail{width:100%}.bk.no .snail{filter:brightness(0) opacity(.25)}
 .bk .emo{font-size:30px;line-height:1.4}
 
-.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:16px;font-weight:900;z-index:40;max-width:calc(100% - 32px);text-align:center}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 120px);transform:translateX(-50%);box-shadow:0 8px 24px rgba(0,0,0,.25);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:16px;font-weight:900;z-index:40;max-width:calc(100% - 32px);text-align:center}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:35;width:100%;height:100%}
 
 /* backdrop world */
@@ -263,7 +263,7 @@ header.top .wrap{display:flex;align-items:center;gap:8px;padding-block:8px;flex-
 .nextstage{display:grid;gap:8px;justify-items:center;background:var(--sun-soft);border-radius:22px;padding:14px 16px;box-shadow:0 5px 0 color-mix(in srgb,var(--sun) 50%,var(--shadow));width:100%;max-width:520px}
 .nextstage b{font-family:var(--f-display);font-size:22px}
 .backbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;width:min(560px,calc(100% - 32px));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(8px);border-radius:22px;padding:10px;box-shadow:0 6px 18px rgba(20,40,60,.25);flex-wrap:nowrap}
-.backbar .btn.big{font-size:22px;padding:12px 18px;flex:1;white-space:nowrap}
+.backbar .btn{white-space:nowrap}.backbar .btn.big{font-size:22px;padding:12px 18px;flex:1;white-space:nowrap}
 @media (max-width:420px){.backbar .btn.big{font-size:18px;padding:12px 10px}.backbar .btn{padding:10px 12px;font-size:16px}}
 #shop,#worlds,#book,#maker{padding-bottom:110px}
 .ptile.made{position:relative}.ptile .badge{position:absolute;top:-8px;left:50%;transform:translateX(-50%);background:var(--sun);color:#3b2800;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:900;white-space:nowrap;font-family:var(--f-body)}
@@ -295,6 +295,23 @@ header.top .wrap{display:flex;align-items:center;gap:8px;padding-block:8px;flex-
 .trophy{font-size:64px;line-height:1;filter:drop-shadow(0 4px 0 rgba(0,0,0,.15))}.trophy.pop{animation:pop .6s backwards .3s}
 .stone .tro{position:absolute;right:-6px;top:-6px;font-size:24px;line-height:1;filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
 .memflash{animation:fadein .3s}
+.timerpill{background:var(--soft);box-shadow:0 3px 0 color-mix(in srgb,var(--mint) 45%,var(--shadow))}
+.commit{position:fixed;inset:0;z-index:55;display:grid;place-items:center;background:rgba(20,30,50,.5);padding:16px;animation:fadein .25s}
+.commit .card{width:min(460px,100%);gap:10px}
+.commit .snail{width:min(150px,38vw)}
+.commit h2{font-size:clamp(24px,6.5vw,32px)}
+.commit .msg{font-family:var(--f-display);font-weight:600;font-size:20px;min-height:28px;color:var(--plum)}
+.cbtn{--s:1;white-space:nowrap;max-width:100%;font-size:clamp(22px,6.5vw,30px);padding:16px clamp(16px,5vw,30px);transform:scale(var(--s));transition:transform .25s cubic-bezier(.3,1.6,.5,1),filter .3s}
+.cbtn.p1{--s:1.05;animation:wobble .5s}.cbtn.p2{--s:1.1;filter:drop-shadow(0 0 14px #FFD23F);animation:wobble .5s}
+@keyframes wobble{25%{rotate:-6deg}50%{rotate:5deg}75%{rotate:-3deg}}
+.meter{display:flex;gap:6px}.meter i{width:28px;height:10px;border-radius:99px;background:var(--locked)}.meter i.on{background:linear-gradient(90deg,var(--sun),var(--coral))}
+.yesbig{position:relative;width:100%;font-family:var(--f-display);font-weight:700;font-size:clamp(44px,13vw,72px);color:#fff;border-radius:30px;padding:18px 10px;
+  background:linear-gradient(90deg,#FF4D8D,#FF9E2C,#FFD93D,#4CD964,#3EA6FF,#8E5BFF,#FF4D8D);background-size:300% 100%;box-shadow:0 8px 0 #7A3FE0,0 0 40px rgba(255,210,63,.7);
+  text-shadow:0 3px 0 rgba(0,0,0,.25);animation:rainbow 2.2s linear infinite,yespulse 1s ease-in-out infinite alternate}
+.yesbig::after{content:"✨";position:absolute;right:14px;top:-10px;font-size:34px;animation:tw .8s ease-in-out infinite alternate}
+.yesbig::before{content:"⭐";position:absolute;left:14px;bottom:-12px;font-size:30px;animation:tw 1s ease-in-out infinite alternate-reverse}
+@keyframes rainbow{to{background-position:300% 0}}@keyframes yespulse{to{transform:scale(1.06)}}
+.donelink{font-weight:800;color:var(--muted);text-decoration:underline;padding:10px;min-height:44px}
 .confirm{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(20,30,50,.45);padding:16px}
 .confirm .card{width:min(420px,100%);max-width:100%}
 .myturn{min-width:min(100%,320px);font-size:clamp(26px,6.5vw,34px)}
@@ -405,6 +422,7 @@ header.top .wrap{display:flex;align-items:center;gap:8px;padding-block:8px;flex-
 .sad .snail .sb{transform-box:fill-box;transform-origin:50% 100%;animation:droop .8s ease}
 @keyframes droop{30%,70%{transform:rotate(-6deg) translateY(2px)}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+@media (max-width:380px){.hide-sm{display:none}.actions{flex-wrap:nowrap;gap:6px;padding:6px}.actions .btn.big{font-size:20px;padding:10px 14px;flex:1;min-width:0}.actions .btn{padding:10px 12px;font-size:16px;white-space:nowrap}.actions .speak{width:46px;height:46px}.actions .speak svg{width:22px;height:22px}.actions .myturn{min-width:0}.scene{min-height:64px!important;font-size:36px!important}}
 @media (max-width:560px){.scene{min-height:84px;font-size:44px;padding:6px}.storytext{line-height:1.6}.who .snail{width:40px}header.top .wrap{padding-block:5px;gap:6px}.pill{font-size:16px;padding:3px 10px 3px 4px}
   .card{padding:14px 12px;gap:10px;border-radius:24px}.bubble .snail{width:52px}.bubble p{font-size:16px;padding:8px 12px}
   .lesson-head{padding-block:6px}.trail{height:46px}.trail .walker{width:46px}.x{width:40px;height:40px}
@@ -420,6 +438,7 @@ header.top .wrap{display:flex;align-items:center;gap:8px;padding-block:8px;flex-
 <canvas id="fx"></canvas>
 <header class="top"><div class="wrap">
   <button class="who" id="who" aria-label="Dress up your pal"><span id="whoSnail"></span><b>Loopaloo</b></button>
+  <span class="pill timerpill" id="timerPill" hidden title="Time left in your 10 minutes">⏱ <span id="timerTxt">10:00</span></span>
   <span class="pill" title="Stars"><svg class="star on coin" viewBox="0 0 24 24"><path d="M12 1.8l3.1 6.5 7.1.9-5.2 4.9 1.4 7.1L12 17.7 5.6 21.2 7 14.1 1.8 9.2l7.1-.9z"/></svg><span id="starCount">0</span></span>
   <span class="pill" title="Coins"><svg class="coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="url(#gCoin)" stroke="#B87400" stroke-width="1.5"/><path d="M8 14c1-4 3-6 4-6s1 3-1 5-3 3-1 3 4-2 5-3" fill="none" stroke="#B87400" stroke-width="1.8" stroke-linecap="round"/></svg><span id="coinCount">0</span></span>
   <nav class="nav" aria-label="Sections">
@@ -936,7 +955,7 @@ function TracePad(host,word,mode,onDone){
 /* ===================== NAV / HUD ===================== */
 const SECTIONS=["map","lesson","reward","shop","book","game","mine","worlds","maker"];
 function show(id){SECTIONS.forEach(s=>$("#"+s).hidden=s!==id);document.querySelectorAll(".nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===id));scrollTo(0,0);
-  if(id==="map")renderMap();if(id==="shop")renderShop();if(id==="book")renderBook();if(id==="mine")renderMine();if(id==="worlds")renderWorlds();if(id==="maker")renderMaker();if(S.world)renderBackdrop(S.world);renderHUD()}
+  if(id==="map")renderMap();if(id==="shop")renderShop();if(id==="book")renderBook();if(id==="mine")renderMine();if(id==="worlds")renderWorlds();if(id==="map"&&S.world)setTimeout(askCommit,400);if(CM.due)setTimeout(maybeAskMore,300);if(id==="maker")renderMaker();if(S.world)renderBackdrop(S.world);renderHUD()}
 function renderMute(){const m=$("#muteBtn");m.textContent=S.mute?"🔇":"🔊";m.setAttribute("aria-pressed",S.mute?"true":"false")}
 $("#muteBtn").onclick=()=>{S.mute=!S.mute;save();renderMute();try{speechSynthesis.cancel()}catch(e){}if(!S.mute)sfx.pop();toast(S.mute?"Sound off":"Sound on")};
 function renderHUD(){renderMute();$("#starCount").textContent=totalStars();$("#coinCount").textContent=S.coins;$("#whoSnail").innerHTML=snailSVG()}
@@ -1048,7 +1067,8 @@ function leaveLesson(then){if(!LS||LS.k<1||$("#lesson").hidden){killPad();then()
   document.body.appendChild(d);d.querySelector("#cfStay").onclick=()=>d.remove();d.querySelector("#cfLeave").onclick=()=>{d.remove();killPad();LS=null;then()}}
 $("#quit").onclick=()=>{const k=LS&&LS.r.kind;leaveLesson(()=>show(k==="custom"?"mine":"map"))};
 function progress(){const f=LS.k/LS.steps.length;$("#bar").style.width=(f*100)+"%";$("#walker").style.left=`calc(8px + (100% - 48px) * ${f})`}
-function next(){LS.k++;if(LS.k>=LS.steps.length)return finish();runStep()}
+function next(){LS.k++;if(LS.k>=LS.steps.length)return finish();
+  if(CM.due)maybeAskMore(true);runStep()}
 function bubble(text){return `<div class="bubble"><span class="bs">${snailSVG()}</span><p>${text}</p></div>`}
 function runStep(){killPad();progress();const s=LS.steps[LS.k];const stg=$("#stage");
   const card=document.createElement("div");card.className="card";stg.innerHTML="";stg.appendChild(card);
@@ -1058,7 +1078,7 @@ function scramble(w){if(w.length<3)return w+w.slice(-1);for(let k=0;k<8;k++){con
 function capCue(c){const T={A:"Capital A is a big round a with a tall stick.",C:"Capital C is a giant cookie bite that reaches the top line.",I:"Capital I curls up, swoops down, and loops back.",L:"Capital L has a little loop at the bottom like a slide.",M:"Capital M has three tall humps.",N:"Capital N has two tall humps.",O:"Capital O is a big round O with a tiny bow on top.",Q:"Cursive capital Q looks like a number 2. Silly!",S:"Capital S zooms up, loops, and rolls down.",T:"Capital T: wavy hat on top, stick down the middle. Do the hat at the end!",F:"Capital F is like T with an extra little line across.",Z:"Capital Z zigs, zags, and dangles a loop below.",H:"Capital H: two tall sticks, then a bridge across.",K:"Capital K: a tall stick, then a kick!",X:"Capital X: a hump and a swoop, then a slash."};return (T[c]||`Capital ${c} is big and tall. It touches the top line.`)+" Capitals start names and sentences."}
 function stWatch(card,s){const single=s.w.length===1;
   card.innerHTML=`<div class="mode">${single?(/[A-Z]/.test(s.w)?"Capital letter":"New letter"):/[A-Z]/.test(s.w[0])?"Capital name":"New word"}: <span class="cur" style="font-size:22px;text-transform:none;letter-spacing:0">${esc(s.w)}</span></div>${bubble(esc(s.cue))}<div class="padhost" style="width:100%;display:grid;justify-items:center"></div>
-   <div class="actions"><button class="btn mint big myturn" id="go">✋ My turn!</button><button class="speak" aria-label="Hear it">${SPEAK}</button><button class="btn alt" id="again">↻ Watch again</button></div>`;
+   <div class="actions"><button class="btn mint big myturn" id="go">✋ My turn!</button><button class="speak" aria-label="Hear it">${SPEAK}</button><button class="btn alt" id="again" aria-label="Watch again">↻<span class="hide-sm"> Watch again</span></button></div>`;
   pad=TracePad(card.querySelector(".padhost"),s.w,"demo",()=>{card.querySelector("#go").classList.add("gplay")});
   const my=pad;setTimeout(()=>{if(pad===my)my.demo()},350);const spk=single?(/[A-Z]/.test(s.w)?`Capital ${s.w}`:`Cursive ${s.w}`):s.w;say(spk);
   card.querySelector(".speak").onclick=()=>say(spk);
@@ -1147,7 +1167,7 @@ function stPage(card,s){const [text,art]=s.p;
   card.innerHTML=`<div class="mode">${esc(s.s.t)} · page ${s.k+1} of ${s.s.pages.length}</div><div class="scene" style="background:${s.s.bg}">${graphemes(art).map(g=>`<span>${g}</span>`).join("")}</div>
    <div class="storytext"></div><div class="print" hidden>${esc(text)}</div>
    <div class="actions"><button class="btn mint big gplay" id="go">Next →</button>${s.hard?"":`<button class="speak" aria-label="Read it to me">${SPEAK}</button><button class="btn alt" id="peek">👀 Peek</button>`}</div>`;
-  card.querySelector(".storytext").appendChild(cursiveText(text,innerWidth<560?92:118));
+  card.querySelector(".storytext").appendChild(cursiveText(text,innerWidth<380?72:innerWidth<560?92:118));
   card.querySelectorAll(".storytext .w").forEach(w=>w.onclick=()=>{w.classList.add("tap");if(!s.hard)say(w.dataset.say);setTimeout(()=>w.classList.remove("tap"),900)});
   if(!s.hard)card.querySelector(".speak").onclick=()=>say(text,.8);if(!s.hard)card.querySelector("#peek").onclick=()=>{card.querySelector(".print").hidden=false};card.querySelector("#go").onclick=()=>next()}
 function stStoryQ(card,s){const [q,a,wrong]=s.q;const opts=shuffle([a,...wrong]);
@@ -1186,7 +1206,7 @@ function confetti(){const c=$("#fx"),x=c.getContext("2d");const dpr=Math.min(2,d
 /* ===================== SHOP ===================== */
 const CATS=[["hat","Hats",HATS],["acc","Accessories",ACCS],["pen","Pens",PENS],["paper","Paper",PAPERS]];
 function keepPlaying(){const r=R();startLesson(r,nextIdx(r))}
-function renderShop(){const sb=$("#shopBack");sb.innerHTML=`<button class="btn mint big gplay" id="sbKeep">▶ Keep playing</button>`+(lastGame?`<button class="btn mint" id="sbGame">▶ Play ${esc(GAMES[lastGame].name)} again</button>`:"")+`<button class="btn alt" id="sbMap">🗺️ Back to map</button>`;
+function renderShop(){const sb=$("#shopBack");sb.innerHTML=`<button class="btn mint big gplay" id="sbKeep">▶ Keep playing</button>`+(lastGame?`<button class="btn sun" id="sbGame">${GAMES[lastGame].ic} Game</button>`:"")+`<button class="btn alt" id="sbMap">🗺️ Map</button>`;
   if(lastGame)$("#sbGame").onclick=()=>startGame(lastGame);$("#sbMap").onclick=()=>show("map");$("#sbKeep").onclick=keepPlaying;const pv=$("#shopPreview");pv.innerHTML=`<div class="dance">${snailSVG()}</div><div style="display:grid;gap:8px;min-width:0"><b class="cur" style="font-size:22px;color:var(--plum)">Hi, I'm ${esc(bn())}!</b><div class="ppv"></div></div>`;
   mini(pv.querySelector(".ppv"),"loopy");
   $("#shopBody").innerHTML=CATS.map(([cat,label,set])=>`<div class="section-title"><h2>${label}</h2></div><div class="shop">${Object.entries(set).map(([id,it])=>{const own=S.own[cat].includes(id),eq=S.eq[cat]===id;
@@ -1351,7 +1371,7 @@ function play(rid){stopGame();lastGame=rid;const gm=GAMES[rid],P=gameParams();co
     $("#gstage").innerHTML=`<div class="card reward"><div class="rays"></div><h2>${score>=12?`Superstar ${esc(bn())}!`:score>=6?"Great catching!":"Nice try!"}</h2><div class="dance">${snailSVG()}</div>
      <div class="row ctr"><span class="gpill">⭐ ${score} points</span><span class="gpill">🏆 Best ${best}</span></div>${isBest?`<p class="sticker" style="font-family:var(--f-display);font-weight:700;color:var(--mint);margin:0">New best score!</p>`:""}<div class="coinsup">+${coins} coins</div>
      <div class="row ctr"><button class="btn mint big" id="gagain">Play again</button><button class="btn alt" id="gmap">Map</button><button class="btn sun" id="gskin">Try a new hat</button></div></div>`;
-    $("#gagain").onclick=()=>play(rid);$("#gmap").onclick=()=>show("map");$("#gskin").onclick=()=>show("shop")}}
+    $("#gagain").onclick=()=>play(rid);setTimeout(maybeAskMore,600);$("#gmap").onclick=()=>show("map");$("#gskin").onclick=()=>show("shop")}}
 
 /* ===================== PAL MAKER ===================== */
 const MAX_MADE=8;
@@ -1432,17 +1452,45 @@ function listen(b){const inp=$("#"+b.dataset.for);
   rec.onerror=e=>{toast(e.error==="not-allowed"?"No microphone allowed. You can type instead!":"Couldn't hear that. Try again or type it.")};
   rec.onend=()=>{b.classList.remove("on");micBtn=null};try{rec.start()}catch(e){b.classList.remove("on");micBtn=null}}
 
+/* ===================== 10-MINUTE COMMITMENT ===================== */
+const COMMIT_MS=10*60*1000;let CM={asked:false,left:0,running:false,due:false,last:0};
+function fmt(ms){const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function startTimer(){CM.left=COMMIT_MS;CM.running=true;CM.due=false;CM.last=Date.now();$("#timerPill").hidden=false;tickTimer()}
+function tickTimer(){const now=Date.now();if(CM.running&&!document.hidden){CM.left-=now-CM.last;if(CM.left<=0){CM.left=0;CM.running=false;CM.due=true;maybeAskMore()}}CM.last=now;$("#timerTxt").textContent=fmt(CM.left)}
+setInterval(tickTimer,1000);document.addEventListener("visibilitychange",()=>{CM.last=Date.now()});
+function askCommit(){if(CM.asked||document.querySelector(".commit")||$("#map").hidden||document.querySelector(".confirm"))return;CM.asked=true;let n=0;const d=document.createElement("div");d.className="commit";
+  d.innerHTML=`<div class="card"><span class="dance">${snailSVG()}</span><h2>Ready to have fun learning?</h2><p class="hint" style="margin:0">Commit to 10 minutes of cursive with ${esc(bn())}!</p>
+   <div class="meter"><i></i><i></i><i></i></div><div class="msg" id="cmMsg">Press the button to commit!</div><button class="btn sun big cbtn" id="cmBtn">I'm in! 💪</button></div>`;
+  document.body.appendChild(d);const btn=d.querySelector("#cmBtn"),msg=d.querySelector("#cmMsg"),bars=d.querySelectorAll(".meter i");
+  btn.onclick=()=>{n++;bars.forEach((b,i)=>b.classList.toggle("on",i<n));
+    if(n===1){btn.className="btn sun big cbtn p1";msg.textContent="Hmm… not enough enthusiasm! Press again!";btn.textContent="Really in! 💪💪";sfx.pop();say("Not enough enthusiasm! Press again!")}
+    else if(n===2){btn.className="btn sun big cbtn p2";msg.textContent="Ooh, I can almost feel it! One more!";btn.textContent="LET'S GO! 🚀";tone(700,.15,"triangle",.1);tone(900,.15,"triangle",.1,.1);say("I can almost feel it!")}
+    else{msg.textContent="You're ready! Let's get learning! 🎉";btn.disabled=true;sfx.win();confetti();say("You're ready! Let's get learning!");mood(d.querySelector(".dance"),"happy",900);setTimeout(()=>{d.remove();startTimer()},1500)}}}
+function maybeAskMore(between){if(!CM.due||document.querySelector(".commit"))return;
+  if(!between&&LS&&!$("#lesson").hidden)return; /* wait until the current step finishes, never cut off a letter */
+  if(!$("#game").hidden&&GM)return; /* or until the mini-game round ends */
+  CM.due=false;const d=document.createElement("div");d.className="commit";
+  d.innerHTML=`<div class="card"><span class="dance">${snailSVG()}</span><h2>You did 10 minutes! 🎉</h2><p class="hint" style="margin:0">${esc(bn())} had so much fun. Want to keep going?</p>
+   <button class="yesbig" id="yesMore">YES! 🎉</button><button class="donelink" id="noMore">I'm done for now</button></div>`;
+  document.body.appendChild(d);sfx.win();confetti();
+  d.querySelector("#yesMore").onclick=()=>{d.remove();sfx.win();confetti();toast("Another 10 minutes! Let's go! 🚀");startTimer()};
+  d.querySelector("#noMore").onclick=()=>{d.remove();$("#timerPill").hidden=true;toast("Great job today! See you next time 👋")}}
+
 /* ===================== SCROLL HINT ===================== */
+/* "More below" shows for 3 seconds when a new screen opens with more to scroll, goes away once you scroll, and never shows during games */
+let hintKey="",hintUntil=0;
+function screenKey(){const sec=SECTIONS.find(id=>!$("#"+id).hidden)||"";return sec+":"+(sec==="lesson"&&LS?LS.k:"")}
 function updateHint(){const h=$("#scrollHint");if(!h)return;const more=document.documentElement.scrollHeight-(scrollY+innerHeight);
+  const key=screenKey();if(key!==hintKey){hintKey=key;hintUntil=Date.now()+3000}
   const bars=[...document.querySelectorAll(".actions,.backbar")].filter(e=>e.getClientRects().length&&e.getBoundingClientRect().bottom>innerHeight-140);
   const gap=bars.length?Math.max(16,innerHeight-Math.min(...bars.map(e=>e.getBoundingClientRect().top))+8):16;
   h.style.setProperty("--hintgap",gap+"px");
   const writing=LS&&!$("#lesson").hidden&&["trace","solo","memory","convert"].includes((LS.steps[LS.k]||{}).t);
-  h.hidden=more<60||writing||!!document.querySelector(".confirm,.party")}
-addEventListener("scroll",updateHint,{passive:true});addEventListener("resize",updateHint);
+  h.hidden=more<60||writing||Date.now()>hintUntil||!$("#game").hidden||!!document.querySelector(".confirm,.party,.commit")}
+addEventListener("scroll",()=>{if(scrollY>30)hintUntil=0;updateHint()},{passive:true});addEventListener("resize",updateHint);
 new MutationObserver(()=>requestAnimationFrame(updateHint)).observe(document.querySelector("main"),{childList:true,subtree:true,attributes:true,attributeFilter:["hidden"]});
 $("#scrollHint").onclick=()=>scrollBy({top:innerHeight*.6,behavior:"smooth"});
-setInterval(updateHint,1000);
+setInterval(updateHint,500);
 
 /* ===================== BOOT ===================== */
 const fontsReady=(document.fonts?Promise.race([document.fonts.load('80px "Playwrite US Trad"'),sleep(2500)]):Promise.resolve()).catch(()=>{});

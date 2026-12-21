@@ -134,4 +134,4 @@ function play(rid){stopGame();lastGame=rid;const gm=GAMES[rid],P=gameParams();co
     $("#gstage").innerHTML=`<div class="card reward"><div class="rays"></div><h2>${score>=12?`Superstar ${esc(bn())}!`:score>=6?"Great catching!":"Nice try!"}</h2><div class="dance">${snailSVG()}</div>
      <div class="row ctr"><span class="gpill">⭐ ${score} points</span><span class="gpill">🏆 Best ${best}</span></div>${isBest?`<p class="sticker" style="font-family:var(--f-display);font-weight:700;color:var(--mint);margin:0">New best score!</p>`:""}<div class="coinsup">+${coins} coins</div>
      <div class="row ctr"><button class="btn mint big" id="gagain">Play again</button><button class="btn alt" id="gmap">Map</button><button class="btn sun" id="gskin">Try a new hat</button></div></div>`;
-    $("#gagain").onclick=()=>play(rid);$("#gmap").onclick=()=>show("map");$("#gskin").onclick=()=>show("shop")}}
+    $("#gagain").onclick=()=>play(rid);setTimeout(maybeAskMore,600);$("#gmap").onclick=()=>show("map");$("#gskin").onclick=()=>show("shop")}}
